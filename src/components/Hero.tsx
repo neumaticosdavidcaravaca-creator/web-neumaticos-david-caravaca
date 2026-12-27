@@ -63,7 +63,7 @@ export function Hero({ onOpenBooking, onScrollToSearch }: HeroProps) {
                 onClick={onScrollToSearch}
                 className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-base font-bold text-slate-950 bg-gradient-to-r from-lime-400 via-emerald-400 to-emerald-500 rounded-xl hover:from-lime-300 hover:to-emerald-400 transition-all shadow-lg shadow-emerald-500/25 active:scale-98 cursor-pointer"
               >
-                <span>Ver Stock en Almacén</span>
+                <span>Consultar disponibilidad</span>
                 <ChevronRight className="w-4 h-4" />
               </button>
 
