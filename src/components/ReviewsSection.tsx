@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect, useCallback } from 'react';
-import { Star, CheckCircle2, ChevronLeft, ChevronRight } from 'lucide-react';
-import { CUSTOMER_REVIEWS } from '../data/tallerData';
+import { Star, ExternalLink, ChevronLeft, ChevronRight } from 'lucide-react';
+import { CUSTOMER_REVIEWS, WORKSHOP_INFO } from '../data/tallerData';
 
 export function ReviewsSection() {
   const sliderRef = useRef<HTMLDivElement>(null);
@@ -85,12 +85,12 @@ export function ReviewsSection() {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div className="max-w-2xl">
             <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-emerald-400 mb-2">
-              <span>Opiniones Reales</span>
+              <span>Reseñas de Google</span>
               <span aria-hidden="true">·</span>
-              <span>Conductores de Caravaca y Comarca</span>
+              <span>Opiniones publicadas</span>
             </div>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight font-display text-balance">
-              La confianza de miles de conductores en la Región de Murcia
+              Lo que opinan nuestros clientes en Google
             </h2>
           </div>
 
@@ -106,7 +106,7 @@ export function ReviewsSection() {
                   ))}
                 </div>
                 <div className="text-slate-400">
-                  Valoración media en Google Reseñas
+                  Valoración media · 123 reseñas en Google
                 </div>
               </div>
             </div>
@@ -158,7 +158,7 @@ export function ReviewsSection() {
                         <Star key={i} className="w-4 h-4 fill-emerald-400 text-emerald-400" />
                       ))}
                     </div>
-                    <span className="text-xs text-slate-500">{review.date}</span>
+                    <span className="text-xs text-slate-500">Google Maps</span>
                   </div>
 
                   {/* Review Text */}
@@ -171,16 +171,8 @@ export function ReviewsSection() {
                 <div className="pt-4 border-t border-slate-800/80">
                   <div className="font-bold text-sm text-white flex items-center gap-1.5">
                     <span>{review.author}</span>
-                    <span title="Cliente verificado" className="inline-flex">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                    </span>
                   </div>
-                  <div className="text-xs text-slate-400 mt-0.5">
-                    {review.location} <span aria-hidden="true">·</span> {review.car}
-                  </div>
-                  <div className="text-[11px] text-emerald-400 font-medium mt-1">
-                    Servicio: {review.service}
-                  </div>
+                  <div className="text-xs text-slate-400 mt-0.5">Extracto de reseña publicada en Google</div>
                 </div>
               </div>
             ))}
@@ -207,6 +199,12 @@ export function ReviewsSection() {
               {activeIndex + 1} / {CUSTOMER_REVIEWS.length}
             </div>
           </div>
+        </div>
+        <div className="mt-8 flex flex-col items-center gap-3 text-center">
+          <a href={WORKSHOP_INFO.googleMapsUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-xl bg-lime-400 px-5 py-3 text-sm font-bold text-slate-950 hover:bg-lime-300 transition-colors">
+            Ver todas las reseñas en Google <ExternalLink className="w-4 h-4" aria-hidden="true" />
+          </a>
+          <p className="text-xs text-slate-400">Selección de extractos de opiniones públicas. Consulta las reseñas completas y todas las valoraciones en Google Maps.</p>
         </div>
       </div>
     </section>
