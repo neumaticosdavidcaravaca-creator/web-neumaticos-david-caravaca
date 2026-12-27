@@ -28,7 +28,7 @@ export function Hero({ onOpenBooking, onScrollToSearch }: HeroProps) {
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.1] font-display text-balance">
               Neumáticos nuevos y de ocasión con{' '}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-lime-300 via-emerald-400 to-green-300">
-                garantía total
+                garantía
               </span>{' '}
               y mecánica rápida profesional.
             </h1>
