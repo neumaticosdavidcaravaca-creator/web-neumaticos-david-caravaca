@@ -95,7 +95,7 @@ export function Footer({ onOpenBooking }: FooterProps) {
             <div className="space-y-2 text-xs">
               <div className="flex items-start gap-2">
                 <MapPin className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
-                <span>{WORKSHOP_INFO.address}, 30400 Caravaca de la Cruz (Murcia)</span>
+                <span>{WORKSHOP_INFO.address}, {WORKSHOP_INFO.postalCode} {WORKSHOP_INFO.city} ({WORKSHOP_INFO.region})</span>
               </div>
               <div className="flex items-center gap-2">
                 <Phone className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
