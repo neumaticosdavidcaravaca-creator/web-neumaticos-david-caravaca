@@ -59,6 +59,26 @@ export function Footer({ onOpenBooking }: FooterProps) {
                 </a>
               </li>
               <li>
+                <a href="/equilibrado-neumaticos.html" className="hover:text-emerald-400 transition-colors">
+                  Equilibrado
+                </a>
+              </li>
+              <li>
+                <a href="/frenos.html" className="hover:text-emerald-400 transition-colors">
+                  Frenos
+                </a>
+              </li>
+              <li>
+                <a href="/cambio-aceite.html" className="hover:text-emerald-400 transition-colors">
+                  Cambio de aceite
+                </a>
+              </li>
+              <li>
+                <a href="/diagnosis.html" className="hover:text-emerald-400 transition-colors">
+                  Diagnosis
+                </a>
+              </li>
+              <li>
                 <a href="#mecanica" className="hover:text-emerald-400 transition-colors">
                   Mecánica Rápida
                 </a>
