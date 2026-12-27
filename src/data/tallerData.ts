@@ -28,7 +28,7 @@ export const WORKSHOP_INFO = {
   stats: [
     { label: 'Años de Experiencia', value: '10+' },
     { label: 'Neumáticos Montados', value: '18.000+' },
-    { label: 'Valoración en Google', value: '4.9 ★' },
+    { label: 'Valoración en Google', value: '4,8 ★' },
     { label: 'Garantía en Ocasión', value: '100%' },
   ],
   images: {
