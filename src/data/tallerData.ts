@@ -29,7 +29,7 @@ export const WORKSHOP_INFO = {
     { label: 'Años de Experiencia', value: '10+' },
     { label: 'Neumáticos Montados', value: '18.000+' },
     { label: 'Valoración en Google', value: '4,8 ★' },
-    { label: 'Garantía en Ocasión', value: '100%' },
+    { label: 'Garantía comercial por deformaciones en ocasión', value: '3 meses' },
   ],
   images: {
     logo: '/assets/aistudio/logo_ndc-sin_fondo_6b6e65e4.png',
@@ -87,7 +87,7 @@ export const TYRES_CATALOG: TyreItem[] = [
     wetGrip: 'A',
     noiseDb: 69,
     featured: true,
-    warrantyMonths: 6,
+    warrantyMonths: 3,
     description: 'Neumático de ocasión verificado a 4 bares de presión. Profundidad de dibujo superior al 85%. Excelente adherencia y confort.',
   },
   // 2. 205/55 R16 Nuevo Michelin
@@ -155,7 +155,7 @@ export const TYRES_CATALOG: TyreItem[] = [
     fuelEfficiency: 'B',
     wetGrip: 'A',
     noiseDb: 70,
-    warrantyMonths: 6,
+    warrantyMonths: 3,
     description: 'Inspeccionado en nuestro taller. Desgaste completamente uniforme y flancos intactos.',
   },
   // 5. 225/45 R17 Ocasión Michelin
@@ -179,7 +179,7 @@ export const TYRES_CATALOG: TyreItem[] = [
     wetGrip: 'A',
     noiseDb: 71,
     featured: true,
-    warrantyMonths: 6,
+    warrantyMonths: 3,
     description: 'Agarre deportivo superior con un ahorro insuperable. Revisado para conducción exigente en autovía y carretera.',
   },
   // 6. 225/45 R17 Goodyear Nuevo
@@ -224,7 +224,7 @@ export const TYRES_CATALOG: TyreItem[] = [
     fuelEfficiency: 'C',
     wetGrip: 'A',
     noiseDb: 70,
-    warrantyMonths: 6,
+    warrantyMonths: 3,
     description: 'La opción más económica y segura para el día a día. Comprobado y listo para montar.',
   },
   // 8. 195/65 R15 Michelin Nuevo All-Season
@@ -292,7 +292,7 @@ export const TYRES_CATALOG: TyreItem[] = [
     fuelEfficiency: 'C',
     wetGrip: 'B',
     noiseDb: 71,
-    warrantyMonths: 6,
+    warrantyMonths: 3,
     description: 'Especialmente reforzado para vehículos SUV y crossovers. Excelente durabilidad.',
   },
   // 11. 235/55 R18 SUV Michelin Nuevo
@@ -337,7 +337,7 @@ export const TYRES_CATALOG: TyreItem[] = [
     fuelEfficiency: 'B',
     wetGrip: 'B',
     noiseDb: 69,
-    warrantyMonths: 6,
+    warrantyMonths: 3,
     description: 'Gran eficiencia de consumo y excelente precio para utilitarios y coches urbanos.',
   },
 ];
@@ -473,8 +473,8 @@ export const QUALITY_PILLARS = [
     desc: 'Rechazamos neumáticos cristalizados o con fechas antiguas. Verificamos que el caucho conserve su flexibilidad original para máxima frenada.',
   },
   {
-    title: 'Garantía Total por Escrito',
-    desc: 'Cualquier anomalía detectada en el rodaje tiene sustitución inmediata o abono íntegro. Queremos clientes satisfechos que repitan durante años.',
+    title: 'Garantía Comercial por Escrito',
+    desc: '3 meses de garantía comercial por deformaciones, previa presentación del ticket o factura, sin perjuicio de los derechos legales del consumidor.',
   },
 ];
 
@@ -534,7 +534,7 @@ export const CUSTOMER_REVIEWS: CustomerReview[] = [
 export const FAQS = [
   {
     question: '¿Qué garantía tienen los neumáticos de ocasión que vendéis?',
-    answer: 'Todos nuestros neumáticos de ocasión pasan una inspección rigurosa de 5 puntos en nuestro taller (inspección visual de talones y flancos, prueba de estanqueidad a 4 bares de presión en máquina de agua y medición micrométrica del dibujo). Ofrecemos garantía directa: si durante los primeros meses notas cualquier vibración o defecto oculto, te lo sustituimos de inmediato.',
+    answer: 'Todos nuestros neumáticos de ocasión pasan una inspección rigurosa de 5 puntos en nuestro taller (inspección visual de talones y flancos, prueba de estanqueidad a 4 bares de presión en máquina de agua y medición micrométrica del dibujo). Ofrecemos 3 meses de garantía comercial por deformaciones, previa presentación del ticket o factura de compra, sin perjuicio de los derechos legales del consumidor.',
   },
   {
     question: '¿El montaje, equilibrado y válvula están incluidos en el precio?',
