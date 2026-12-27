@@ -149,7 +149,7 @@ export function OccasionGuaranteeSection({ onOpenBooking }: OccasionGuaranteeSec
                 <tr>
                   <td className="py-4 px-6 font-medium text-white">Garantía por escrito</td>
                   <td className="py-4 px-6 font-bold text-emerald-400 bg-emerald-500/5">
-                    Garantía directa con sustitución
+                    3 meses de garantía comercial por deformaciones (sin perjuicio de los derechos legales)
                   </td>
                   <td className="py-4 px-6 text-rose-400">Sin garantía</td>
                   <td className="py-4 px-6 text-white">2 años del fabricante</td>
