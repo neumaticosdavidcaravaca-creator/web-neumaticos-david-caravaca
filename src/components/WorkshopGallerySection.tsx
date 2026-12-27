@@ -50,6 +50,8 @@ export function WorkshopGallerySection() {
               <div className="aspect-[16/10] overflow-hidden relative bg-slate-900">
                 <img
                   src={item.src}
+                  loading="lazy"
+                  decoding="async"
                   alt={item.title}
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
