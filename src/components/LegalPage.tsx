@@ -507,7 +507,7 @@ export function LegalPage({ docType, onSwitchDoc, onBackHome }: LegalPageProps) 
                   06. Cookies y Almacenamiento Local
                 </h2>
                 <p className="text-sm text-slate-300 leading-relaxed">
-                  Este sitio web no utiliza cookies publicitarias ni rastreadores de seguimiento entre sitios. Únicamente emplea recursos técnicos esenciales del navegador para mostrar correctamente el catálogo de neumáticos, el visor de fotos del taller y el logotipo corporativo.
+                  Este sitio utiliza recursos técnicos esenciales y, solo si lo autorizas, cookies analíticas de Google Analytics 4 para medir visitas, páginas consultadas, clics de contacto y solicitudes confirmadas. No se utilizan para publicidad ni se envían los datos de los formularios a Analytics. El proveedor es Google; las cookies _ga y _ga_… pueden durar hasta 180 días y permiten distinguir visitas y sesiones. Tu elección se guarda localmente hasta un año. Puedes aceptar, rechazar o cambiar tus preferencias en cualquier momento mediante el botón Preferencias de cookies, sin limitar el uso de la web.
                 </p>
               </section>
             </div>
