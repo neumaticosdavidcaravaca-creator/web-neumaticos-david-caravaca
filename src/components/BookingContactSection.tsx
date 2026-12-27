@@ -21,9 +21,9 @@ export function BookingContactSection({
     licensePlate: '',
     serviceType: preselectedService || 'Neumáticos Nuevos',
     tyreDimension: preselectedTyre ? `${preselectedTyre.width}/${preselectedTyre.profile} R${preselectedTyre.rim} (${preselectedTyre.brand} ${preselectedTyre.condition === 'ocasion' ? 'Ocasión' : 'Nuevo'})` : '',
-    tyreQuantity: 2,
+    tyreQuantity: 0,
     preferredDate: '',
-    preferredTime: 'Mañana (09:00 - 11:30)',
+    preferredTime: 'Sin preferencia',
     comments: '',
   });
 
@@ -83,8 +83,8 @@ export function BookingContactSection({
         ...(trimmedEmail ? { email: trimmedEmail, replyto: trimmedEmail } : { correo_cliente: 'No proporcionado' }),
         vehicle: formData.licensePlate.trim() || 'No especificado',
         service: formData.serviceType,
-        tyre_details: formData.tyreDimension.trim()
-          ? `${formData.tyreDimension.trim()} (Cantidad: ${formData.tyreQuantity})`
+        tyre_details: (formData.tyreDimension.trim() || Number(formData.tyreQuantity) > 0)
+          ? `${formData.tyreDimension.trim() || 'Medida sin indicar'} (Cantidad: ${Number(formData.tyreQuantity) || 'Sin indicar'})`
           : 'No especificado',
         preferred_date: formData.preferredDate || 'Lo antes posible',
         preferred_time: formData.preferredTime,
@@ -134,9 +134,9 @@ export function BookingContactSection({
       licensePlate: '',
       serviceType: 'Neumáticos Nuevos',
       tyreDimension: '',
-      tyreQuantity: 2,
+      tyreQuantity: 0,
       preferredDate: '',
-      preferredTime: 'Mañana (09:00 - 11:30)',
+      preferredTime: 'Sin preferencia',
       comments: '',
     });
     if (onClearPreselectedTyre) {
@@ -202,7 +202,7 @@ export function BookingContactSection({
                     {formData.tyreDimension && (
                       <div className="flex justify-between border-b border-slate-800 pb-2">
                         <span className="text-slate-400">Neumático:</span>
-                        <span className="font-semibold text-white">{formData.tyreDimension} (x{formData.tyreQuantity})</span>
+                        <span className="font-semibold text-white">{formData.tyreDimension} {Number(formData.tyreQuantity) > 0 ? ` (x${formData.tyreQuantity})` : ''}</span>
                       </div>
                     )}
                     <div className="flex justify-between border-b border-slate-800 pb-2">
@@ -384,7 +384,7 @@ export function BookingContactSection({
                         <option value={2}>2 Ruedas (Eje delantero o trasero)</option>
                         <option value={4}>4 Ruedas (Juego completo)</option>
                         <option value={1}>1 Rueda (Rueda de repuesto / pinchazo)</option>
-                        <option value={0}>Solo mecánica / No aplica neumáticos</option>
+                        <option value={0}>Sin indicar / No aplica</option>
                       </select>
                     </div>
                   <div>
@@ -430,6 +430,7 @@ export function BookingContactSection({
                         onChange={handleChange}
                         className="w-full bg-slate-950 border border-slate-700 text-white text-sm rounded-lg px-3.5 py-2.5 focus:outline-none focus:border-emerald-400 transition-colors"
                       >
+                        <option value="Sin preferencia">Sin preferencia</option>
                         <option value="Mañana (09:00 - 11:30)">Mañana (09:00 - 11:30)</option>
                         <option value="Mediodía (11:30 - 14:00)">Mediodía (11:30 - 14:00)</option>
                         <option value="Tarde temprana (15:30 - 17:30)">Tarde temprana (15:30 - 17:30)</option>
@@ -451,7 +452,7 @@ export function BookingContactSection({
                           href={`mailto:${WORKSHOP_INFO.email}?subject=${encodeURIComponent(
                             `Solicitud de Cita - ${formData.fullName} (${formData.serviceType})`
                           )}&body=${encodeURIComponent(
-                            `Nombre: ${formData.fullName}\nTeléfono: ${formData.phone}\nEmail: ${formData.email || 'No proporcionado'}\nVehículo: ${formData.licensePlate || 'No especificado'}\nServicio: ${formData.serviceType}\nMedida: ${formData.tyreDimension || 'N/A'} (Cantidad: ${formData.tyreQuantity})\nFecha/Franja: ${formData.preferredDate || 'Lo antes posible'} - ${formData.preferredTime}\nComentarios: ${formData.comments || '-'}`
+                            `Nombre: ${formData.fullName}\nTeléfono: ${formData.phone}\nEmail: ${formData.email || 'No proporcionado'}\nVehículo: ${formData.licensePlate || 'No especificado'}\nServicio: ${formData.serviceType}\nMedida: ${formData.tyreDimension || 'N/A'} (Cantidad: ${Number(formData.tyreQuantity) || 'Sin indicar'})\nFecha/Franja: ${formData.preferredDate || 'Lo antes posible'} - ${formData.preferredTime}\nComentarios: ${formData.comments || '-'}`
                           )}`}
                           className="inline-flex items-center gap-1.5 font-semibold text-emerald-400 hover:text-emerald-300 underline"
                         >
