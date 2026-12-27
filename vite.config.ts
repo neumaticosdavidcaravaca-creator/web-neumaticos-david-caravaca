@@ -1,6 +1,7 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
+import fs from 'node:fs';
 import {defineConfig, loadEnv} from 'vite';
 
 export default defineConfig(({mode}) => {
@@ -13,7 +14,19 @@ export default defineConfig(({mode}) => {
     '';
 
   return {
-    plugins: [react(), tailwindcss()],
+    plugins: [react(), tailwindcss(), {
+      name: 'ndc-analytics-consent',
+      apply: 'build' as const,
+      closeBundle() {
+        const dist = path.resolve(__dirname, 'dist');
+        const tag = '<script defer src="/ndc-analytics.js"></script>';
+        for (const name of ['index.html', 'neumaticos-nuevos.html', 'neumaticos-ocasion.html', 'alineacion-3d.html', 'equilibrado-neumaticos.html', 'frenos.html', 'cambio-aceite.html', 'diagnosis.html']) {
+          const file = path.join(dist, name);
+          const html = fs.readFileSync(file, 'utf8');
+          if (!html.includes('/ndc-analytics.js')) fs.writeFileSync(file, html.replace('</head>', tag + '\n</head>'));
+        }
+      },
+    }],
     define: {
       'import.meta.env.VITE_GOOGLE_MAPS_API_KEY': JSON.stringify(mapsApiKey),
     },
