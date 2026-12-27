@@ -295,6 +295,47 @@ export function BookingContactSection({
                     </div>
                   </div>
 
+                    <div>
+                      <label htmlFor="booking-service" className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">
+                        Servicio Solicitado
+                      </label>
+                      <select
+                        id="booking-service"
+                        name="serviceType"
+                        value={formData.serviceType}
+                        onChange={handleChange}
+                        className="w-full bg-slate-950 border border-slate-700 text-white text-sm rounded-lg px-3.5 py-2.5 focus:outline-none focus:border-emerald-400 transition-colors"
+                      >
+                        <option value="Neumáticos Nuevos">Neumáticos Nuevos</option>
+                        <option value="Neumáticos de Ocasión">Neumáticos de Ocasión Garantizados</option>
+                        <option value="Alineación 3D y Paralelo">Alineación 3D y Paralelo</option>
+                        <option value="Equilibrado">Equilibrado</option>
+                        <option value="Cambio de Aceite y Filtros">Cambio de Aceite y Filtros</option>
+                        <option value="Pastillas y Discos de Freno">Pastillas y Discos de Freno</option>
+                        <option value="Revisión Integral Pre-ITV">Revisión Integral Pre-ITV</option>
+                        <option value="Diagnosis Electrónica">Diagnosis Electrónica</option>
+                        <option value="Reparación de Pinchazo">Reparación de Pinchazo / Urgencia</option>
+                        <option value="Presupuesto General">Presupuesto General / Consulta</option>
+                      </select>
+                    </div>
+
+                  <div>
+                    <label htmlFor="booking-comments" className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">
+                      Cuéntanos qué necesitas (opcional)
+                    </label>
+                    <textarea
+                      id="booking-comments"
+                      name="comments"
+                      rows={3}
+                      value={formData.comments}
+                      onChange={handleChange}
+                      placeholder="Ej. Necesito dos neumáticos 205/55 R16 o revisar los frenos."
+                      className="w-full bg-slate-950 border border-slate-700 text-white text-sm rounded-lg px-3.5 py-2.5 focus:outline-none focus:border-emerald-400 transition-colors resize-none"
+                    />
+                  </div>
+
+                  <details className="rounded-lg border border-slate-700 p-3 space-y-4">
+                    <summary className="cursor-pointer text-sm font-semibold text-emerald-400">Añadir datos opcionales del vehículo y la cita</summary>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     {/* Email */}
                     <div>
@@ -329,32 +370,6 @@ export function BookingContactSection({
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    {/* Service Type */}
-                    <div>
-                      <label htmlFor="booking-service" className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">
-                        Servicio Solicitado
-                      </label>
-                      <select
-                        id="booking-service"
-                        name="serviceType"
-                        value={formData.serviceType}
-                        onChange={handleChange}
-                        className="w-full bg-slate-950 border border-slate-700 text-white text-sm rounded-lg px-3.5 py-2.5 focus:outline-none focus:border-emerald-400 transition-colors"
-                      >
-                        <option value="Neumáticos Nuevos">Neumáticos Nuevos</option>
-                        <option value="Neumáticos de Ocasión">Neumáticos de Ocasión Garantizados</option>
-                        <option value="Alineación 3D y Paralelo">Alineación 3D y Paralelo</option>
-                        <option value="Cambio de Aceite y Filtros">Cambio de Aceite y Filtros</option>
-                        <option value="Pastillas y Discos de Freno">Pastillas y Discos de Freno</option>
-                        <option value="Revisión Integral Pre-ITV">Revisión Integral Pre-ITV</option>
-                        <option value="Diagnosis Electrónica">Diagnosis Electrónica</option>
-                        <option value="Reparación de Pinchazo">Reparación de Pinchazo / Urgencia</option>
-                        <option value="Presupuesto General">Presupuesto General / Consulta</option>
-                      </select>
-                    </div>
-
-                    {/* Quantity of tyres (if relevant) */}
                     <div>
                       <label htmlFor="booking-quantity" className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">
                         Nº de Ruedas (si aplica)
@@ -372,9 +387,6 @@ export function BookingContactSection({
                         <option value={0}>Solo mecánica / No aplica neumáticos</option>
                       </select>
                     </div>
-                  </div>
-
-                  {/* Dimensions / Tyre specifics */}
                   <div>
                     <label htmlFor="booking-dimension" className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">
                       Medida de Neumático (ej. 205/55 R16 91V)
@@ -427,22 +439,7 @@ export function BookingContactSection({
                     </div>
                   </div>
 
-                  {/* Comments / Details */}
-                  <div>
-                    <label htmlFor="booking-comments" className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">
-                      Observaciones o Síntomas del Coche
-                    </label>
-                    <textarea
-                      id="booking-comments"
-                      name="comments"
-                      rows={3}
-                      value={formData.comments}
-                      onChange={handleChange}
-                      placeholder="Indícanos si tienes vibraciones en volante, ruido al frenar, o si necesitas que te revisemos algo específico..."
-                      className="w-full bg-slate-950 border border-slate-700 text-white text-sm rounded-lg px-3.5 py-2.5 focus:outline-none focus:border-emerald-400 transition-colors resize-none"
-                    />
-                  </div>
-
+                  </details>
                   {submitError && (
                     <div className="p-3.5 rounded-lg bg-rose-500/10 border border-rose-500/20 text-rose-300 text-xs space-y-2">
                       <div className="flex items-start gap-2">
