@@ -106,6 +106,7 @@ export function BookingContactSection({
 
       if (res.ok && json.success) {
         setSubmitSuccess(true);
+        window.dispatchEvent(new Event('ndc:lead-success'));
       } else {
         console.warn('Web3Forms error:', json);
         setSubmitError(
