@@ -16,7 +16,7 @@ export function TyreSearchSection({ onOpenBooking }: TyreSearchSectionProps) {
         {/* Section Header */}
         <div className="max-w-3xl mb-12">
           <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-emerald-400 mb-2">
-            <span>Stock y Disponibilidad en Almacén</span>
+            <span>Consulta de Disponibilidad</span>
             <span aria-hidden="true">·</span>
             <span>Montaje y Equilibrado Incluidos</span>
           </div>
@@ -24,7 +24,7 @@ export function TyreSearchSection({ onOpenBooking }: TyreSearchSectionProps) {
             Neumáticos Nuevos y de Ocasión en Caravaca
           </h2>
           <p className="mt-3 text-base text-slate-300">
-            Disponemos de primeras marcas nuevas y cubiertas seminuevas rigurosamente verificadas con hasta un 60% de ahorro, listas para montar en el acto.
+            Trabajamos con primeras marcas nuevas y neumáticos de ocasión revisados. Consúltanos la disponibilidad de tu medida.
           </p>
         </div>
 
@@ -42,13 +42,13 @@ export function TyreSearchSection({ onOpenBooking }: TyreSearchSectionProps) {
           <div className="lg:col-span-7 p-6 sm:p-8 space-y-4">
             <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-lime-400">
               <Sparkles className="w-3.5 h-3.5" />
-              Stock Permanente en Nave
+              Neumáticos Nuevos y de Ocasión
             </div>
             <h3 className="text-xl sm:text-2xl font-bold text-white font-display">
-              Más de 500 cubiertas clasificadas por medidas en Caravaca de la Cruz
+              Consultar disponibilidad mediante WhatsApp
             </h3>
             <p className="text-sm text-slate-300 leading-relaxed">
-              Trabajamos con turismos, SUV, 4x4 y furgonetas. Consúltanos tu medida directamente y, si necesitas una referencia especial, la recibimos desde almacén central en 24 horas laborables.
+              Trabajamos con turismos, SUV, 4x4 y furgonetas. Envíanos la medida y la cantidad de neumáticos que necesitas para confirmar existencias, precio y plazo.
             </p>
 
             <div className="flex flex-wrap items-center gap-4 text-xs text-slate-300 pt-1">
@@ -81,7 +81,7 @@ export function TyreSearchSection({ onOpenBooking }: TyreSearchSectionProps) {
                 className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-slate-900 border border-slate-700 hover:border-emerald-500/40 text-emerald-400 hover:text-emerald-300 font-semibold text-sm transition-colors"
               >
                 <MessageSquare className="w-4 h-4" />
-                <span>Preguntar por WhatsApp</span>
+                <span>Consultar disponibilidad por WhatsApp</span>
               </a>
             </div>
           </div>
