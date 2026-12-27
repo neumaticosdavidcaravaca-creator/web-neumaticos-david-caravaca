@@ -44,6 +44,21 @@ export function Footer({ onOpenBooking }: FooterProps) {
                 </a>
               </li>
               <li>
+                <a href="/neumaticos-nuevos.html" className="hover:text-emerald-400 transition-colors">
+                  Neumáticos nuevos y marcas
+                </a>
+              </li>
+              <li>
+                <a href="/neumaticos-ocasion.html" className="hover:text-emerald-400 transition-colors">
+                  Neumáticos de ocasión
+                </a>
+              </li>
+              <li>
+                <a href="/alineacion-3d.html" className="hover:text-emerald-400 transition-colors">
+                  Alineación 3D
+                </a>
+              </li>
+              <li>
                 <a href="#mecanica" className="hover:text-emerald-400 transition-colors">
                   Mecánica Rápida
                 </a>
