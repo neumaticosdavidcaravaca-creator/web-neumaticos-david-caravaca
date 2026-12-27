@@ -97,7 +97,7 @@ export function ReviewsSection() {
           <div className="flex items-center gap-4 shrink-0 flex-wrap">
             <div className="p-4 rounded-xl bg-slate-900 border border-emerald-950/60 flex items-center gap-4 shadow-lg">
               <div className="text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-lime-400 to-emerald-400 font-display tabular-nums">
-                4.9
+                4,8
               </div>
               <div className="text-xs">
                 <div className="flex items-center text-emerald-400 mb-0.5">
