@@ -347,7 +347,7 @@ export function BookingContactSection({
                         <option value="Cambio de Aceite y Filtros">Cambio de Aceite y Filtros</option>
                         <option value="Pastillas y Discos de Freno">Pastillas y Discos de Freno</option>
                         <option value="Revisión Integral Pre-ITV">Revisión Integral Pre-ITV</option>
-                        <option value="Batería y Diagnosis">Batería y Diagnosis Electrónica</option>
+                        <option value="Diagnosis Electrónica">Diagnosis Electrónica</option>
                         <option value="Reparación de Pinchazo">Reparación de Pinchazo / Urgencia</option>
                         <option value="Presupuesto General">Presupuesto General / Consulta</option>
                       </select>
