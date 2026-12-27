@@ -18,13 +18,13 @@ export function WorkshopMapSection() {
           <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-emerald-400 mb-2">
             <span>Ubicación en Caravaca de la Cruz</span>
             <span aria-hidden="true">·</span>
-            <span>Polígono Industrial Santa Inés</span>
+            <span>{WORKSHOP_INFO.address}</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight font-display text-balance">
             Cómo Llegar a Nuestro Taller
           </h2>
           <p className="mt-4 text-slate-400 text-base sm:text-lg leading-relaxed">
-            Fácil acceso por la Carretera de Granada con amplia zona de aparcamiento en la puerta para que puedas entrar directamente al box sin complicaciones.
+            Visítanos en el Polígono Industrial Cávila, 19. Consulta nuestra ubicación exacta en Google Maps para llegar al taller.
           </p>
         </div>
 
@@ -51,7 +51,7 @@ export function WorkshopMapSection() {
                 <div className="flex items-start gap-3">
                   <Car className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
                   <p className="text-sm text-slate-300">
-                    <strong className="text-white">Acceso directo desde la RM-730 / Ctra. de Granada</strong>, a pocos minutos de Cehegín, Moratalla y Bullas.
+                    <strong className="text-white">Polígono Industrial Cávila, 19</strong>, en Caravaca de la Cruz. Utiliza el botón de indicaciones para llegar al taller.
                   </p>
                 </div>
 
