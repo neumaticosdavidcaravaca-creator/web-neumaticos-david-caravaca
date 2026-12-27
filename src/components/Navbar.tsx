@@ -20,13 +20,21 @@ export function Navbar({ onOpenBooking }: NavbarProps) {
   }, []);
 
   const navLinks = [
-    { label: 'Neumáticos', href: '#neumaticos' },
-    { label: 'Ocasión Garantizada', href: '#ocasion' },
-    { label: 'Mecánica Rápida', href: '#mecanica' },
     { label: 'El Taller', href: '#taller' },
     { label: 'Galería', href: '#galeria' },
     { label: 'Opiniones', href: '#opiniones' },
     { label: 'Contacto', href: '#contacto' },
+  ];
+
+  const serviceLinks = [
+    { label: 'Neumáticos nuevos', href: '/neumaticos-nuevos.html' },
+    { label: 'Neumáticos de ocasión', href: '/neumaticos-ocasion.html' },
+    { label: 'Alineación 3D', href: '/alineacion-3d.html' },
+    { label: 'Equilibrado', href: '/equilibrado-neumaticos.html' },
+    { label: 'Frenos', href: '/frenos.html' },
+    { label: 'Cambio de aceite', href: '/cambio-aceite.html' },
+    { label: 'Diagnosis', href: '/diagnosis.html' },
+    { label: 'Todos los servicios', href: '#mecanica' },
   ];
 
   return (
@@ -39,17 +47,23 @@ export function Navbar({ onOpenBooking }: NavbarProps) {
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between gap-8">
+          <div className="flex items-center justify-between gap-3 xl:gap-6">
             {/* Zone 1: Official Brand Logo */}
             <a
               href="#"
               className="flex items-center group whitespace-nowrap shrink-0 text-decoration-none"
             >
-              <BrandLogo className="h-10 sm:h-11 w-auto group-hover:scale-[1.03] transition-transform duration-200" />
+              <BrandLogo className="h-10 sm:h-11 w-auto max-w-[44vw] group-hover:scale-[1.03] transition-transform duration-200" />
             </a>
 
             {/* Zone 2: Navigation Links */}
-            <nav className="hidden lg:flex items-center gap-5 xl:gap-6 text-sm font-medium text-slate-300">
+            <nav className="hidden lg:flex items-center gap-4 xl:gap-6 text-sm font-medium text-slate-300">
+              <details className="relative group/services">
+                <summary className="cursor-pointer list-none whitespace-nowrap py-2 hover:text-emerald-400 flex gap-1 items-center font-semibold">Servicios <span aria-hidden="true">⌄</span></summary>
+                <div className="absolute top-full left-0 z-50 min-w-[255px] rounded-xl border border-slate-700 bg-slate-950 p-2 shadow-xl">
+                  {serviceLinks.map(link => <a key={link.href} href={link.href} onClick={(event) => {const panel=event.currentTarget.closest('details'); if(panel) panel.open=false;}} className="block rounded-lg px-3 py-2.5 hover:bg-slate-800 hover:text-emerald-400 focus-visible:outline focus-visible:outline-emerald-400">{link.label}</a>)}
+                </div>
+              </details>
               {navLinks.map((link) => (
                 <a
                   key={link.label}
@@ -63,7 +77,7 @@ export function Navbar({ onOpenBooking }: NavbarProps) {
             </nav>
 
             {/* Zone 3: Primary Action CTA & Quick Contact */}
-            <div className="hidden sm:flex items-center gap-3 shrink-0">
+            <div className="hidden lg:flex items-center gap-3 shrink-0">
               <a
                 href={WORKSHOP_INFO.phoneCallUrl}
                 className="hidden xl:flex items-center gap-2 text-xs font-medium text-slate-300 hover:text-white px-3 py-2 rounded-lg bg-slate-900 border border-slate-800 hover:border-emerald-500/40 transition-colors"
@@ -83,7 +97,7 @@ export function Navbar({ onOpenBooking }: NavbarProps) {
             </div>
 
             {/* Mobile Hamburger Button */}
-            <div className="flex sm:hidden items-center gap-2">
+            <div className="flex lg:hidden items-center gap-2">
               <button
                 onClick={() => onOpenBooking()}
                 className="px-3 py-1.5 text-xs font-semibold text-slate-950 bg-emerald-400 rounded-lg"
@@ -93,7 +107,8 @@ export function Navbar({ onOpenBooking }: NavbarProps) {
               <button
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                 className="p-2 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:text-white"
-                aria-label="Abrir menú"
+                aria-label={mobileMenuOpen ? "Cerrar menú" : "Abrir menú"}
+                aria-expanded={mobileMenuOpen}
               >
                 {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
               </button>
@@ -104,11 +119,13 @@ export function Navbar({ onOpenBooking }: NavbarProps) {
 
       {/* Mobile Drawer Menu */}
       {mobileMenuOpen && (
-        <div className="fixed inset-0 z-40 lg:hidden bg-slate-950/95 backdrop-blur-xl pt-24 px-6 pb-8 flex flex-col justify-between animate-in fade-in duration-200">
-          <div className="space-y-4">
+        <div className="fixed inset-0 z-40 lg:hidden bg-slate-950/95 backdrop-blur-xl pt-24 px-6 pb-24 flex flex-col overflow-y-auto animate-in fade-in duration-200">
+          <div className="space-y-2">
             <div className="text-xs uppercase tracking-wider text-slate-500 font-semibold mb-2">
-              Navegación
+              Servicios
             </div>
+            {serviceLinks.map(link => <a key={link.href} href={link.href} onClick={() => setMobileMenuOpen(false)} className="block text-base font-medium text-slate-200 hover:text-emerald-400 py-2 border-b border-slate-800/60">{link.label}</a>)}
+            <div className="pt-4 text-xs uppercase tracking-wider text-slate-500 font-semibold">El taller</div>
             {navLinks.map((link) => (
               <a
                 key={link.label}
@@ -121,7 +138,7 @@ export function Navbar({ onOpenBooking }: NavbarProps) {
             ))}
           </div>
 
-          <div className="space-y-3 pt-6 border-t border-slate-800">
+          <div className="space-y-3 pt-6 mt-6 border-t border-slate-800">
             <div className="flex items-center gap-2 text-xs text-slate-400">
               <MapPin className="w-3.5 h-3.5 text-emerald-400" />
               <span>{WORKSHOP_INFO.address}, Caravaca</span>
