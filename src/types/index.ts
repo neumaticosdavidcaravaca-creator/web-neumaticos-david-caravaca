@@ -15,8 +15,10 @@ export interface TyreItem {
   vehicleType: 'turismo' | 'suv' | 'furgoneta';
   price: number;       // Price per unit including VAT & eco-rate
   originalPrice?: number;
-  inStock: boolean;
-  stockCount: number;
+  inStock?: boolean;
+  stockCount?: number;
+  availability?: string;
+  availabilityUrl?: string;
   treadDepthMm: number; // e.g. 8.0 for new, 6.5 - 7.0 for certified occasion
   fuelEfficiency: 'A' | 'B' | 'C' | 'D' | 'E';
   wetGrip: 'A' | 'B' | 'C' | 'D' | 'E';
